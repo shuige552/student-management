@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="学生账号注册，注册后即可查看个人档案。">
+  <title>学生注册 · 学生信息管理系统</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%234f46e5'/%3E%3Cpath d='M18 10 12 7 6 10l6 3 6-3Z' fill='none' stroke='white' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M8.5 11.5V14c0 1.1 1.6 2 3.5 2s3.5-.9 3.5-2v-2.5' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body class="auth-page">
+  <div class="auth-shell">
+    <section class="auth-brand">
+      <div class="brand-glow brand-glow-a"></div>
+      <div class="brand-glow brand-glow-b"></div>
+
+      <div class="brand-content">
+        <div class="brand-logo">
+          <span class="brand-logo-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 10 12 5 2 10l10 5 10-5Z"></path>
+              <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"></path>
+            </svg>
+          </span>
+          学生信息管理系统
+        </div>
+
+        <h1>创建你的<br>学生账号</h1>
+        <p>注册后即可登录查看本人信息。若管理员已录入你的学号，注册时会自动绑定，无需重复填写其他资料。</p>
+
+        <ul class="brand-features">
+          <li>
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+            </span>
+            使用学号作为登录账号
+          </li>
+          <li>
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.4 3.4 8.4 8 9 4.6-.6 8-4.6 8-9V6l-8-3Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            </span>
+            密码经 bcrypt 加密后存储
+          </li>
+          <li>
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"></rect><path d="M11 18h2"></path></svg>
+            </span>
+            手机、电脑均可流畅访问
+          </li>
+        </ul>
+      </div>
+
+      <div class="brand-footer">Vercel + Neon · 学生信息管理实验项目</div>
+    </section>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <div class="auth-card-head">
+          <h2>学生注册</h2>
+          <p>填写学号、姓名和密码完成注册</p>
+        </div>
+
+        <form id="registerForm" novalidate style="margin-top: 26px;">
+          <div class="form-field">
+            <label for="studentNo">学号</label>
+            <div class="input-wrap">
+              <span class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M7 10h4M7 14h7"></path></svg>
+              </span>
+              <input id="studentNo" name="studentNo" type="text" autocomplete="username" maxlength="20" placeholder="请输入学号，如 20240001" required>
+            </div>
+            <div class="field-error" id="errStudentNo"></div>
+          </div>
+
+          <div class="form-field">
+            <label for="name">姓名</label>
+            <div class="input-wrap">
+              <span class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-3.3 3.6-6 8-6s8 2.7 8 6"></path></svg>
+              </span>
+              <input id="name" name="name" type="text" autocomplete="name" maxlength="30" placeholder="请输入真实姓名" required>
+            </div>
+            <div class="field-error" id="errName"></div>
+          </div>
+
+          <div class="form-field">
+            <label for="password">密码</label>
+            <div class="input-wrap">
+              <span class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+              </span>
+              <input id="password" name="password" type="password" autocomplete="new-password" placeholder="至少 6 位密码" required>
+              <button type="button" class="password-toggle" id="togglePassword" aria-label="显示密码" aria-pressed="false">
+                <svg id="eyeOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <svg id="eyeClosed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="m3 3 18 18"></path><path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a18.8 18.8 0 0 1-3.1 4.1"></path><path d="M6.6 6.6C3.7 8.5 2 12 2 12s3.5 7 10 7c1.2 0 2.3-.2 3.3-.6"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg>
+              </button>
+            </div>
+            <div class="field-error" id="errPassword"></div>
+          </div>
+
+          <div class="form-field">
+            <label for="confirmPassword">确认密码</label>
+            <div class="input-wrap">
+              <span class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path><path d="m10 15 1.5 1.5L15 13"></path></svg>
+              </span>
+              <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="请再次输入密码" required>
+            </div>
+            <div class="field-error" id="errConfirmPassword"></div>
+          </div>
+
+          <div class="form-alert" id="formAlert" role="alert" hidden></div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="submitBtn">注 册</button>
+        </form>
+
+        <p class="auth-switch">已有账号？<a href="/index.html">返回登录</a></p>
+        <div class="auth-tip">提示：学号需与管理员录入的信息一致，注册后如需修改资料请联系管理员。</div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="/js/register.js"></script>
+</body>
+</html>

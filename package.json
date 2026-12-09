@@ -1,0 +1,17 @@
+{
+  "name": "student-info-management",
+  "version": "1.0.0",
+  "private": true,
+  "description": "学生信息管理系统（HTML/CSS/JS + Vercel Serverless Functions + Neon）",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4",
+    "bcryptjs": "^2.4.3"
+  }
+}
